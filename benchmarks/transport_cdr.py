@@ -17,20 +17,20 @@ from pathlib import Path
 import torch
 
 
-from dimensionwise_12case.baseline_models import (  # noqa: E402
+from ._core.baselines import (
     build_baseline,
     fit_rfm_linear_pde,
     parameter_counts,
 )
-from steady_anisotropic.cases import get_case as get_a_case  # noqa: E402
-from steady_anisotropic.train import (  # noqa: E402
+from ._core.cdr_cases import get_case as get_a_case
+from ._core.cdr import (
     boundary_loss,
     physics_loss,
     reference_metric,
     sample,
 )
-from stationary_transport.cases import get_case as get_s_case  # noqa: E402
-from stationary_transport.train import (  # noqa: E402
+from ._core.slab_cases import get_case as get_s_case
+from ._core.slab import (
     inflow_loss,
     physical_intensity,
     quadrature,

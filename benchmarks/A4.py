@@ -60,9 +60,9 @@ def summarize(rows):
 def replicate(profile, init, stream, *, device="cpu", smoke=False, output=None):
     """One cell of the four-profile, ten-initialization, three-stream A4 experiment."""
     import torch
-    import steady_anisotropic.train as at
-    from steady_anisotropic.cases import get_case as a_case
-    from dimensionwise_12case.model import _seed
+    from ._core import cdr as at
+    from ._core.cdr_cases import get_case as a_case
+    from ._core.model import _seed
 
     device = torch.device(device)
     if init not in INITIALIZATIONS or stream not in STREAMS:

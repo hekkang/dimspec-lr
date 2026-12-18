@@ -10,13 +10,13 @@ import time
 
 import torch
 
-from dimensionwise_12case.baseline_models import (
+from ._core.baselines import (
     build_baseline,
     fit_rfm_linear_pde,
     parameter_counts,
 )
-from dimensionwise_12case.cases import get_case
-from dimensionwise_12case.train_manufactured import (
+from ._core.equations import get_case
+from ._core.residuals import (
     boundary_initial_loss,
     derivative_unit_test,
     metrics,

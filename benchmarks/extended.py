@@ -9,8 +9,8 @@ import time
 import numpy as np
 import torch
 
-from antialignment_benchmarks.cases import a1, h1
-from scripts.train_antialignment_replacement import (
+from ._core.curved_cases import a1, h1
+from ._core.curved import (
     PhysicalField,
     helmholtz_combined_loss,
     locked_scale,
@@ -21,8 +21,8 @@ from scripts.train_antialignment_replacement import (
 from .curved_factors import PureBasis2DCP
 from .interface_factors import PureBasisTransportCP as PureBasisTransportV1
 from .slab_factors import PureBasisTransportCP as PureBasisTransportV2
-from stationary_transport.cases import get_case
-from stationary_transport.train import (
+from ._core.slab_cases import get_case
+from ._core.slab import (
     inflow_loss,
     quadrature,
     sample_x,

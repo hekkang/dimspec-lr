@@ -2,8 +2,8 @@ from __future__ import annotations
 import math
 import torch
 from torch import nn
-from dimensionwise_12case.model import FixedFeatureDictionary
-from stationary_transport.cases import TransportCase
+from ._core.model import FixedFeatureDictionary
+from ._core.slab_cases import TransportCase
 
 
 class SobolevScaledSpatialBasis(nn.Module):

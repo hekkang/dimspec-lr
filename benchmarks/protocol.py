@@ -7,9 +7,9 @@ import json
 import numpy as np
 import torch
 
-import run_case as primary
-from dimensionwise_12case import train_helmholtz_hx_audit as helmholtz
-from scripts import train_antialignment_replacement as curved
+from ._core import primary
+from ._core import helmholtz
+from ._core import curved, curved_cases
 from . import manufactured, transport_cdr
 
 METHODS = {
@@ -30,7 +30,7 @@ def reference(case, smoke=False):
     if path.exists():
         return path
     if case.startswith("S"):
-        from stationary_transport.reference import solve
+        from ._core.slab_reference import solve
 
         nx, nmu = (64, 16) if smoke else (2048, 128)
         grids = solve(case, None, nx, nmu, 1e-11, 20000, 1.0)
@@ -38,7 +38,7 @@ def reference(case, smoke=False):
             raise RuntimeError("Transport reference failed to converge")
         fields = {k: grids[k] for k in ("x", "mu", "weights", "psi", "scalar_flux")}
     else:
-        from scripts.generate_antialignment_references import solve_a1, solve_h1
+        from ._core.curved_reference import solve_a1, solve_h1
 
         solver, parameter = (solve_h1, 5.0) if case == "H1" else (solve_a1, 0.01)
         x, y, u, _ = solver(33 if smoke else 513, parameter)
@@ -52,7 +52,9 @@ def fit_curved(case, method, options, path):
     device = torch.device(options.device)
     seed = options.seed
     problem = (
-        curved.h1(options.h1_k0, path) if case == "H1" else curved.a1(options.a1_epsilon, path)
+        curved_cases.h1(options.h1_k0, path)
+        if case == "H1"
+        else curved_cases.a1(options.a1_epsilon, path)
     )
     validation = curved.sample(problem, options.validation, device, seed + 800001)
     evaluation = curved.sample(

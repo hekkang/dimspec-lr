@@ -6,9 +6,9 @@ import copy
 import numpy as np
 import torch
 from scipy import linalg
-from dimensionwise_12case.cases import get_case
-from dimensionwise_12case.model import DimensionWiseCP, FixedFeatureDictionary
-import dimensionwise_12case.train_branch_select_two_level_route as native
+from ._core.equations import get_case
+from ._core.model import DimensionWiseCP, FixedFeatureDictionary
+from ._core import hk as native
 from .protocol import fit_case
 
 CASE = "H4"
